@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Demostrador local de aprendizaje automático explicable para predecir abandono de clientes.">
+<title>Retain | Modelo de abandono</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+<div class="brand"><span class="brand-icon" aria-hidden="true">↗</span><div><strong>RETAIN<span>.</span></strong><small>Customer intelligence</small></div></div>
+<nav aria-label="Navegación"><a href="#overview" class="active"><span aria-hidden="true">▦</span> Evaluación</a><a href="#simulator"><span aria-hidden="true">◎</span> Simulador</a><a href="#method"><span aria-hidden="true">◈</span> Metodología</a></nav>
+<div class="sidebar-bottom"><span class="badge"><span class="online-dot"></span> Modelo local</span><p>Proyecto de portafolio<br>Leonardo Sullón Lévano</p></div>
+</aside>
+<main id="overview">
+<header class="topbar"><div>Experimentación / <strong>Retención de clientes</strong></div><span class="tag">DATOS SINTÉTICOS</span></header>
+<section class="intro"><div><div class="eyebrow">MACHINE LEARNING · CLASIFICACIÓN BINARIA</div><h1>Anticipa el abandono.<br><span>Comprende el riesgo.</span></h1><p>Predicción explicable del abandono de clientes de telecomunicaciones en los próximos 30 días.</p></div><a class="download" href="/api/data.csv">↓ Descargar dataset CSV</a></section>
+<div id="status" role="status" class="status">Entrenando modelo local…</div>
+<section class="metrics" aria-label="Métricas del conjunto de prueba">
+<article><small>ROC AUC</small><strong id="auc">—</strong><span>Capacidad discriminatoria</span></article>
+<article><small>F1 SCORE</small><strong id="f1">—</strong><span>Precision y sensibilidad</span></article>
+<article><small>RECALL</small><strong id="recall">—</strong><span>Abandonos identificados</span></article>
+<article><small>CLIENTES</small><strong id="customers">—</strong><span>Datos 100% simulados</span></article>
+</section>
+<section class="chart-grid">
+<article class="card"><div class="card-header"><div><div class="eyebrow">RENDIMIENTO FUERA DE MUESTRA</div><h2>Curva ROC</h2></div><span class="mini-tag" id="test-size">Test</span></div><svg id="roc" viewBox="0 0 460 218" role="img" aria-label="Curva ROC del modelo con diagonal de azar"></svg><div class="chart-caption"><span><i class="legend"></i> Regresión logística</span><span><i class="legend dashed"></i> Azar / referencia</span></div></article>
+<article class="card"><div class="card-header"><div><div class="eyebrow">UMBRAL DE DECISIÓN</div><h2>Matriz de confusión</h2></div><span id="threshold" class="mini-tag">—</span></div><div class="matrix"><div></div><small>Predice no</small><small>Predice sí</small><small>Real: no</small><div class="hit"><strong id="tn">—</strong><span>Verdadero negativo</span></div><div><strong id="fp">—</strong><span>Falso positivo</span></div><small>Real: sí</small><div><strong id="fn">—</strong><span>Falso negativo</span></div><div class="hit"><strong id="tp">—</strong><span>Verdadero positivo</span></div></div><p class="footnote">Umbral elegido únicamente en validación, antes de evaluar el conjunto de prueba.</p></article>
+</section>
+<article class="card comparison"><div class="card-header"><div><div class="eyebrow">REFERENCIA</div><h2>Modelo frente a baseline</h2></div></div><table><thead><tr><th>Métrica</th><th>Regresión logística</th><th>Prior de clase</th></tr></thead><tbody id="compare"></tbody></table></article>
+<section class="section-heading" id="simulator"><div class="eyebrow">PREDICCIÓN INTERACTIVA</div><h2>Explora un perfil ficticio</h2><p>Modifica las variables observables y revisa cómo cada factor contribuye al riesgo.</p></section>
+<div class="sim-grid">
+<article class="card"><div class="card-header"><h2>Perfil del cliente</h2><span class="mini-tag">9 variables</span></div><form id="profile"><div id="fields" class="fields"></div><div class="actions"><button type="submit">Calcular probabilidad →</button><button type="button" class="secondary" id="reset">Restablecer</button></div></form></article>
+<article class="card risk-card"><div class="card-header"><h2>Probabilidad estimada</h2><span id="risk-badge" class="mini-tag">—</span></div><div class="risk" aria-live="polite"><strong id="probability">—</strong><small>de abandono en 30 días</small></div><svg id="gauge" viewBox="0 0 460 40" role="img" aria-label="Probabilidad comparada con umbral"></svg><div class="risk-info"><span>Referencia: <b id="base-prob">—</b></span><span>Umbral: <b id="risk-threshold">—</b></span></div><div class="note" id="recommendation">Calcula un perfil para ver la interpretación.</div><h3>Factores del riesgo</h3><div class="chart-caption"><span><i class="legend red"></i> Aumenta</span><span><i class="legend"></i> Reduce</span></div><svg id="explanation" role="img" viewBox="0 0 460 350" aria-label="Contribuciones aditivas del modelo en log odds"></svg><p class="footnote">Contribuciones SHAP lineales interventional sobre el logit, agrupadas por variable. No indican causalidad.</p></article>
+</div>
+<section id="method" class="section-heading"><div class="eyebrow">REPRODUCIBILIDAD</div><h2>Cómo funciona</h2></section>
+<section class="method-grid"><article class="card"><span class="step">01 / DATOS</span><h3>Cohorte sintética</h3><p>6 000 clientes ficticios. Etiqueta probabilística posterior a la observación. Sin registros reales ni datos personales.</p></article><article class="card"><span class="step">02 / ENTRENAMIENTO</span><h3>Separación 60/20/20</h3><p>Escalado y codificación ajustados en entrenamiento. Umbral F1 en validación; evaluación final independiente.</p></article><article class="card"><span class="step">03 / EXPLICABILIDAD</span><h3>Logit aditivo</h3><p>La suma de aportes más la referencia reconstruye exactamente el score lineal. Transparencia sin API externa.</p></article></section>
+<footer>Demostrador académico de portafolio · No validado con datos reales ni recomendado para decisiones comerciales automáticas. Ejecutado únicamente en localhost.</footer>
+</main>
+</div>
+</body>
+</html>
