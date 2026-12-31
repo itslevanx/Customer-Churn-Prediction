@@ -51,5 +51,5 @@ ax2.set(xlim=(-.5,1.5),ylim=(-.5,1.5),xticks=[0,1],yticks=[1,0],xticklabels=['Pr
 for side in ax2.spines.values():side.set_visible(False)
 ax2.tick_params(colors=muted,labelsize=9,length=0)
 fig.text(.055,.057,f"Prueba n={d['test']:,}  •  Prevalencia {d['test_churn_rate']:.1%}  •  Baseline F1 {b['f1']:.3f}  •  Modelo F1 {m['f1']:.3f}",color=muted,fontsize=10)
-fig.text(.966,.057,'No validado con datos reales.',color=muted,fontsize=10,ha='right')
+fig.text(.966,.057,'Evaluación fuera de muestra.',color=muted,fontsize=10,ha='right')
 fig.savefig(ROOT/'docs/evaluacion.png',facecolor=bg)

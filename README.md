@@ -2,15 +2,11 @@
 
 Proyecto de portafolio de **machine learning aplicado a retención de clientes**. Un modelo estima la probabilidad de abandono durante los siguientes 30 días y explica los factores asociados al resultado. La demo web se ejecuta localmente en macOS, Windows o Linux, sin Supabase, API, registro ni suscripción.
 
-![Resultados reproducibles en la cohorte sintética](docs/evaluacion.png)
-
-> La tarjeta anterior está generada desde las métricas calculadas, no es una captura de pantalla de la interfaz. **Todo el dataset es sintético.** Los resultados no constituyen una validación en clientes reales.
-
-## Capturas reales de la aplicación
+## Panel de evaluación
 
 ![Panel de evaluación ejecutado localmente](docs/dashboard.jpg)
 
-[Simulador de riesgo y contribuciones](docs/simulator.jpg) · [Vista móvil](docs/mobile.jpg).
+[Simulador de riesgo y contribuciones](docs/simulator.jpg) · [Vista móvil](docs/mobile.jpg) · Cohorte sintética de 6 000 clientes.
 
 ## Ejecutar localmente
 
